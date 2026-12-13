@@ -1,4 +1,4 @@
-ks03 = {
+﻿ks03 = {
 	template = "asian"
 	using = "huxian"
 
@@ -162,9 +162,9 @@ gene_bs_nose_tip_width = { 10 = { name = nose_tip_width_neg range = { 0.34745 0.
     }
 face_detail_chin_def = { 10 = { name = chin_def_neg range = { 0.16863 0.16863 } } }
     face_detail_eye_lower_lid_def = {
-        5 = {  name = eye_lower_lid_def             range = { 0.0 4.0 }     }
+        5 = {  name = eye_lower_lid_def             range = { 0.0 0.4 }     }
         5 = {  name = eye_lower_lid_def             range = { 0.6 1.0 }     }
-        5 = {  name = eye_lower_lid_def_02             range = { 0.0 4.0 }     }
+        5 = {  name = eye_lower_lid_def_02             range = { 0.0 0.4 }     }
         5 = {  name = eye_lower_lid_def_02             range = { 0.6 1.0 }     }
     }
     face_detail_eye_socket = {

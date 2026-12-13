@@ -38,11 +38,6 @@
     }
     effect_group = {
         days = 30
-        trigger = { story_owner = { has_trait = ks_lifespan_debt } }
-        triggered_effect = { effect = { story_owner = { ks_migrate_lifespan_debt = yes } } }
-    }
-    effect_group = {
-        days = 30
         trigger = { story_owner = { has_trait = ks_longevity } }
         triggered_effect = {
             effect = {

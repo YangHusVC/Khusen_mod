@@ -1,93 +1,9 @@
-﻿# The former seed, fruit and dispersed traits remain registered for save migration.
-ks_seed_metal = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_2.dds"
-    ruler_designer_cost = -1
-}
-ks_fruit_metal = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_5.dds"
-    ruler_designer_cost = -1
-}
-
-ks_seed_wood = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_2.dds"
-    ruler_designer_cost = -1
-}
-ks_fruit_wood = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_5.dds"
-    ruler_designer_cost = -1
-}
-
-ks_seed_water = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_2.dds"
-    ruler_designer_cost = -1
-}
-ks_fruit_water = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_5.dds"
-    ruler_designer_cost = -1
-}
-
-ks_seed_fire = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_2.dds"
-    ruler_designer_cost = -1
-}
-ks_fruit_fire = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_5.dds"
-    ruler_designer_cost = -1
-}
-
-ks_seed_earth = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_2.dds"
-    ruler_designer_cost = -1
-}
-ks_fruit_earth = {
-    shown_in_encyclopedia = no
-    category = fame
-    icon = "huxian_cultivation_5.dds"
-    ruler_designer_cost = -1
-}
-ks_longevity = {
+﻿ks_longevity = {
     icon = "ks_longevity.dds"
     category = fame
     ruler_designer_cost = -1
+    shown_in_ruler_designer = no
     immortal = yes
-}
-
-# Keep the original track so saves can migrate its XP to the stacking modifier.
-ks_lifespan_debt = {
-    shown_in_encyclopedia = no
-    icon = "huxian_cultivation_1.dds"
-    category = fame
-    ruler_designer_cost = -1
-    track = {
-        1 = { health = -1 }
-        2 = { health = -1 }
-        3 = { health = -1 }
-        4 = { health = -1 }
-        5 = { health = -1 }
-        6 = { health = -1 }
-        7 = { health = -1 }
-        8 = { health = -1 }
-        9 = { health = -1 }
-        10 = { health = -1 }
-    }
 }
 
 ks_nine_tailed = {
@@ -103,6 +19,7 @@ ks_greatest_huxian = {
     icon = "ks_greatest_huxian.dds"
     category = fame
     ruler_designer_cost = -1
+    shown_in_ruler_designer = no
     martial = 5
     prowess = 8
     monthly_piety = 2
@@ -115,17 +32,11 @@ ks_fivefold_attainment = {
     icon = "ks_fivefold_attainment_cloud_relief_teal.dds"
     category = fame
     ruler_designer_cost = -1
+    shown_in_ruler_designer = no
     immortal = yes
     diplomacy = 3
     martial = 3
     stewardship = 3
     intrigue = 3
     learning = 3
-}
-
-ks_dao_dispersed = {
-    shown_in_encyclopedia = no
-    icon = "huxian_cultivation_d.dds"
-    category = fame
-    ruler_designer_cost = -1
 }

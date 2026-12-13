@@ -29,7 +29,9 @@
                 scope:defender = { exists = location }
                 has_ep3_dlc_trigger = yes
             }
-            scope:war = { ks_add_exorcist_reinforcements = yes }
+            scope:war = { save_scope_as = ks_exorcist_defended_war }
+            scope:attacker = { save_scope_as = ks_exorcist_attacker }
+            scope:defender = { trigger_event = ks_huxian_wars.0002 }
         }
         scope:attacker = { remove_variable = ks_usurp_target }
     }

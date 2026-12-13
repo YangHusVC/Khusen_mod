@@ -6,6 +6,21 @@ ks_huxian_wars.0001 = {
     immediate = { ks_start_exorcism = yes }
 }
 
+ks_huxian_wars.0002 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        has_ep3_dlc_trigger = yes
+        exists = location
+        scope:ks_exorcist_defended_war ?= {
+            using_cb = ks_steal_realm_cb
+            primary_defender = root
+        }
+        exists = scope:ks_exorcist_attacker
+    }
+    immediate = { ks_add_exorcist_reinforcements = yes }
+}
+
 ks_huxian_wars.0010 = {
     type = character_event
     theme = intrigue

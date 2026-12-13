@@ -1036,7 +1036,7 @@ ks_cultivation.1040 = {
 					value = 2
 				}
 		}
-		bp2_lifestyle_xp_gain_per_type_effect = {medium}
+		bp2_lifestyle_xp_gain_per_type_effect = { VALUE = medium }
 		stress_impact = {
 			base = major_stress_impact_gain
 		}

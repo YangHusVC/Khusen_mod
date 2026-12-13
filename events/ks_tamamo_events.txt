@@ -27,8 +27,7 @@ ks_tamamo.0001 = {
                 save_scope_as = ks_tamamo
             }
             scope:ks_tamamo = {
-                # Uncomment after installing the custom DNA and its history template.
-                # copy_inheritable_appearance_from = character:ks_tamamo_dna_template
+                copy_inheritable_appearance_from = character:ks_tamamo_dna_template
                 create_landless_adventurer_title_effect = { REASON = flag:runaway_allowed FLAVOR_CHAR = root }
                 add_character_flag = ks_tamamo_historical
                 set_relation_lover = { target = root reason = lover_seduced }

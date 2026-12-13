@@ -17,7 +17,7 @@
 
 在证道达到一定阶段后成为强大的九尾狐，开始王道征途
 
-12世纪末，名为“玉藻前”的妖狐将尝试夺取日本皇位，并与天皇和阴阳师的大军交战。可以选择扮演玉藻前。
+12世纪中叶，名为“玉藻前”的妖狐将尝试夺取日本皇位，并与天皇和阴阳师的大军交战。可以选择扮演玉藻前。
 
 
 [h2]特色：[/h2]
@@ -96,7 +96,7 @@ A new Fox Spirit story follows your cultivation and tracks whether people see yo
 
 Advance far enough along the Dao to become a mighty Nine-Tailed Fox and set out to build your own realm.
 
-In the late 12th century, a fox spirit named Tamamo-no-Mae will attempt to seize the Japanese throne and face the armies of the Emperor and the onmyōji. You can choose to play as Tamamo-no-Mae.
+In the mid-12th century, a fox spirit named Tamamo-no-Mae will attempt to seize the Japanese throne and face the armies of the Emperor and the onmyōji. You can choose to play as Tamamo-no-Mae.
 
 
 [h2]Features[/h2]
@@ -175,7 +175,7 @@ Improved localization in several languages.
 
 Продвинувшись достаточно далеко в постижении Дао, вы сможете стать могущественной девятихвостой лисой и начать борьбу за собственную державу.
 
-В конце XII века лисица-оборотень Тамамо-но Маэ попытается захватить японский престол и вступит в бой с войсками императора и оммёдзи. Вы можете выбрать игру за Тамамо-но Маэ.
+В середине XII века лисица-оборотень Тамамо-но Маэ попытается захватить японский престол и вступит в бой с войсками императора и оммёдзи. Вы можете выбрать игру за Тамамо-но Маэ.
 
 
 [h2]Особенности[/h2]

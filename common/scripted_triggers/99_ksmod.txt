@@ -7,7 +7,8 @@
 		limit = { exists = this }
 		OR = {
 			scope:culture ?= { has_clothing_gfx = $CULTURE_FLAG$_clothing_gfx }
-			has_trait = huxian_blood 
+			has_trait = huxian_blood
+			has_trait = ks_nine_tailed
 			scope:culture ?= {	has_cultural_tradition = tradition_ks_huxian}
 		}
 	}

@@ -115,21 +115,8 @@ ks_offer_lifespan = {
         add_character_flag = ks_longevity_extended
         change_variable = { name = ks_longevity_days add = 3650 }
     }
-    ks_migrate_lifespan_debt = yes
     add_character_modifier = ks_lifespan_debt
     ks_change_karma = { AMOUNT = -10 }
-}
-
-ks_migrate_lifespan_debt = {
-    if = {
-        limit = { has_trait = ks_lifespan_debt }
-        while = {
-            limit = { has_trait_xp = { trait = ks_lifespan_debt value >= 1 } }
-            add_character_modifier = ks_lifespan_debt
-            add_trait_xp = { trait = ks_lifespan_debt value = -1 }
-        }
-        remove_trait = ks_lifespan_debt
-    }
 }
 
 ks_transmit_dao = {
@@ -226,40 +213,11 @@ ks_ensure_huxian_story = {
     }
 }
 
-ks_migrate_dao_element = {
-    if = {
-        limit = { has_trait = ks_seed_$ELEMENT$ }
-        remove_trait = ks_seed_$ELEMENT$
-        if = {
-            limit = { NOT = { has_character_modifier = ks_fruit_$ELEMENT$ } }
-            add_character_modifier = ks_seed_$ELEMENT$
-        }
-    }
-    if = {
-        limit = { has_trait = ks_fruit_$ELEMENT$ }
-        remove_trait = ks_fruit_$ELEMENT$
-        remove_character_modifier = ks_seed_$ELEMENT$
-        add_character_modifier = ks_fruit_$ELEMENT$
-        ks_ensure_huxian_story = yes
-    }
-}
-
 ks_migrate_wuxing_character = {
-    ks_migrate_dao_element = { ELEMENT = metal }
-    ks_migrate_dao_element = { ELEMENT = wood }
-    ks_migrate_dao_element = { ELEMENT = water }
-    ks_migrate_dao_element = { ELEMENT = fire }
-    ks_migrate_dao_element = { ELEMENT = earth }
-    if = {
-        limit = { has_trait = ks_dao_dispersed }
-        remove_trait = ks_dao_dispersed
-        add_character_flag = ks_dao_dispersed
-    }
     if = {
         limit = { has_character_flag = ks_dao_dispersed }
         add_character_modifier = ks_dao_dispersed
     }
-    ks_migrate_lifespan_debt = yes
     if = {
         limit = { has_trait = ks_fivefold_attainment }
         add_character_modifier = ks_fivefold_immortality

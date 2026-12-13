@@ -27,18 +27,6 @@ ks_migrate_wuxing_save = {
         every_living_character = {
             limit = {
                 OR = {
-                    has_trait = ks_seed_metal
-                    has_trait = ks_seed_wood
-                    has_trait = ks_seed_water
-                    has_trait = ks_seed_fire
-                    has_trait = ks_seed_earth
-                    has_trait = ks_fruit_metal
-                    has_trait = ks_fruit_wood
-                    has_trait = ks_fruit_water
-                    has_trait = ks_fruit_fire
-                    has_trait = ks_fruit_earth
-                    has_trait = ks_dao_dispersed
-                    has_trait = ks_lifespan_debt
                     has_trait = ks_fivefold_attainment
                     any_owned_story = { story_type = ks_dao_story }
                 }

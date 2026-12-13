@@ -1,13 +1,41 @@
-0.	<KS_DIR> #mod file need maintaince
-	===<CK3_DIR> #the corrsponding CK3 file, "===" meaning corrspondence of files
-	#how to update this mod
-	#the mod files added to the game in an additional way (instead of covering the original files or certain content) is not listed, since they need to be updated only when the syntax of PDX files are changed. However, you may have to check these files, which are always located in the folders with the same path as in the original game.
+KHUSEN — Compatibility and Maintenance
 
-1.	<KHUSEN_DIR>\common\genes\.
-	===<CK3_DIR>\game\common\genes\06_genes_special_accessories_headgear.txt
-	if the PDX file in <1.> is updated:
-		1 search "additive_headgear"
-		2 copy the whole additive_headgear={} block
-		3 merge it with additive_headgear={} block in KS file
-	Maintenance Probability: ***/*****	#after every big update
-	Maintenance Urgency: */*****	#just some PDX's newest headgear may be covered
+Fox ears and tails
+
+Fox ears and tails use separate accessory genes (ks_fox_ears and ks_fox_tail).
+KHUSEN no longer overrides additive_headgear. Do not copy or merge that block
+from 06_genes_special_accessories_headgear.txt after a CK3 update.
+
+Intentional vanilla overrides
+
+1. <KHUSEN_DIR>\common\casus_belli_types\zz_ks_claim_wars.txt
+   Compare these entries with the corresponding files under
+   <CK3_DIR>\game\common\casus_belli_types\:
+   claim_cb              -> 00_claim.txt
+   fp3_unify_house_cb     -> 05_fp3_wars.txt
+   mythical_ancestor_war -> 06_ce1_wars.txt
+   If CK3 changes one of these definitions, incorporate the upstream changes
+   and retain ks_can_start_claim_war = yes inside allowed_for_character.
+   This restriction prevents characters with the Immortal Adept trait from
+   using these three casus belli.
+
+2. <KHUSEN_DIR>\common\men_at_arms_types\zz_ks_warrior_monks.txt
+   Compare warrior_monks with <CK3_DIR>\game\common\men_at_arms_types\10_tgp_maa_types.txt.
+   Review upstream changes without dropping the KHUSEN archetype, the counter
+   against ks_demon_guard_archetype, or the existing recruitment and display
+   conditions. Keep the warrior_monks ID for existing regiments and for the
+   exorcist event armies.
+
+If another mod overrides one of these same entries, only one definition will
+take effect. Adjusting the load order chooses which definition wins; keeping
+both mods' changes requires a compatibility patch.
+
+After a CK3 update
+
+First test KHUSEN by itself. Check that fox ears and tails display, ordinary
+characters can still use the three casus belli when eligible, Immortal Adepts
+cannot, and warrior monks still counter the Demon Host. With Roads to Power
+enabled, verify that Abe no Yasunari joins the defender and commands his
+warrior monks in Tamamo-no-Mae's war. Without the DLC, the event chain and
+his reinforcements should not appear. Then repeat the relevant checks with
+any mods that change the same entries.

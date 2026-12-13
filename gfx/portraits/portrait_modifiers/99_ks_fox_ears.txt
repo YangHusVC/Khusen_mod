@@ -1,0 +1,24 @@
+﻿ks_fox_ears = {
+	usage = game
+	priority = 1
+
+	huxian_ears = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = ks_fox_ears
+				template = ks_fox_ears_visible
+				value = 0.5
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				portrait_fox_ears_trigger = { CULTURE_FLAG = huxian }
+			}
+		}
+	}
+}

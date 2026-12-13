@@ -1,12 +1,19 @@
-﻿# Enable this template once ks_tamamo_dna is defined. It is already dead in
-# every playable start and supplies only inheritable appearance to event Tamamo.
-#
-# ks_tamamo_dna_template = {
-#     name = ks_tamamo_name
-#     female = yes
-#     culture = japanese
-#     rite = "shinto"
-#     dna = ks_tamamo_dna
-#     1.1.1 = { birth = yes }
-#     22.1.1 = { death = yes }
-# }
+﻿# Portrait donors only; both die before any playable start.
+ks_tamamo_dna_template = {
+    name = ks_tamamo_name
+    female = yes
+    culture = japanese
+    rite = "shinto"
+    dna = ks_tamamo_dna
+    1.1.1 = { birth = "1.1.1" }
+    1.1.2 = { death = "1.1.2" }
+}
+
+ks_yasunari_dna_template = {
+    name = ks_seimei_name
+    culture = japanese
+    rite = "shinto"
+    dna = ks_yasunari_dna
+    1.1.1 = { birth = "1.1.1" }
+    1.1.2 = { death = "1.1.2" }
+}

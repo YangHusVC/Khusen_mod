@@ -18,7 +18,7 @@ ks_spawn_demon_guard = {
     }
 }
 
-ks_spawn_exorcist = {
+ks_create_exorcist = {
     create_character = {
         name = $NAME$
         age = 46
@@ -33,41 +33,73 @@ ks_spawn_exorcist = {
         trait = zealous
         save_scope_as = ks_exorcist
     }
-    scope:ks_exorcist = {
-        add_character_flag = ks_exorcist_character
+    scope:ks_exorcist = { add_character_flag = ks_exorcist_character }
+}
+
+ks_make_exorcist_adventurer = {
+    scope:ks_exorcist ?= {
         create_landless_adventurer_title_effect = {
             REASON = flag:runaway_allowed
             FLAVOR_CHAR = $RULER$
         }
-        spawn_army = {
-            name = ks_exorcist_army
-            men_at_arms = {
-                type = warrior_monks
-                stacks = {
-                    value = $RULER$.ks_exorcist_base_stacks
-                    add = $BONUS_STACKS$
-                }
-            }
-            location = $RULER$.location
-            origin = $RULER$.location
-            inheritable = no
+    }
+}
+
+ks_spawn_exorcist_regiments = {
+    spawn_army = {
+        name = ks_exorcist_army
+        men_at_arms = {
+            type = warrior_monks
+            stacks = { value = $RULER$.ks_exorcist_base_stacks add = $BONUS_STACKS$ }
+        }
+        location = $RULER$.location
+        origin = $RULER$.location
+        inheritable = no
+    }
+}
+
+ks_spawn_exorcist_war_army = {
+    spawn_army = {
+        name = ks_exorcist_army
+        men_at_arms = { type = warrior_monks stacks = root.ks_exorcist_base_stacks }
+        location = root.location
+        origin = root.location
+        war = scope:ks_exorcist_defended_war
+        inheritable = no
+        save_temporary_scope_as = ks_exorcist_war_army
+    }
+    scope:ks_exorcist_war_army ?= { assign_commander = scope:ks_exorcist }
+}
+
+# Called from a character event rooted on the primary defender.
+ks_add_exorcist_reinforcements = {
+    if = {
+        limit = { scope:ks_exorcist_attacker = { has_character_flag = ks_tamamo_historical } }
+        ks_create_exorcist = { RULER = root NAME = ks_seimei_name FAITH = faith:shinto_faith }
+        scope:ks_exorcist ?= {
+            copy_inheritable_appearance_from = character:ks_yasunari_dna_template
+            add_character_flag = ks_tamamo_exorcist
+        }
+        ks_join_exorcist_to_defending_side = yes
+    }
+    else_if = {
+        limit = { scope:ks_exorcist_attacker = { ks_karma <= -60 } }
+        random = {
+            chance = 65
+            ks_create_exorcist = { RULER = root NAME = ks_exorcist_name FAITH = root.faith }
+            ks_join_exorcist_to_defending_side = yes
         }
     }
 }
 
-ks_add_exorcist_reinforcements = {
+ks_join_exorcist_to_defending_side = {
+    ks_make_exorcist_adventurer = { RULER = root }
     if = {
-        limit = { scope:attacker = { has_character_flag = ks_tamamo_historical } }
-        ks_spawn_exorcist = { RULER = scope:defender NAME = ks_seimei_name FAITH = faith:shinto_faith BONUS_STACKS = 0 }
-        scope:ks_exorcist = { add_character_flag = ks_tamamo_exorcist }
-        add_defender = scope:ks_exorcist
-    }
-    else_if = {
-        limit = { scope:attacker = { ks_karma <= -60 } }
-        random = {
-            chance = 65
-            ks_spawn_exorcist = { RULER = scope:defender NAME = ks_exorcist_name FAITH = scope:defender.faith BONUS_STACKS = 0 }
-            add_defender = scope:ks_exorcist
+        limit = { scope:ks_exorcist ?= { is_landless_adventurer = yes } }
+        scope:ks_exorcist_defended_war = { add_defender = scope:ks_exorcist }
+        if = {
+            limit = { scope:ks_exorcist_defended_war = { any_war_defender = { this = scope:ks_exorcist } } }
+            scope:ks_exorcist = { ks_spawn_exorcist_war_army = yes }
         }
     }
 }
@@ -100,9 +132,14 @@ ks_start_exorcism = {
             exists = location
             has_ep3_dlc_trigger = yes
         }
-        ks_spawn_exorcist = { RULER = root NAME = ks_exorcist_name FAITH = root.faith BONUS_STACKS = root.ks_exorcism_bonus_stacks }
-        scope:ks_exorcist = {
-            start_war = { casus_belli = ks_exorcism_cb target = root }
+        ks_create_exorcist = { RULER = root NAME = ks_exorcist_name FAITH = root.faith }
+        ks_make_exorcist_adventurer = { RULER = root }
+        if = {
+            limit = { scope:ks_exorcist ?= { is_landless_adventurer = yes } }
+            scope:ks_exorcist = {
+                ks_spawn_exorcist_regiments = { RULER = root BONUS_STACKS = root.ks_exorcism_bonus_stacks }
+                start_war = { casus_belli = ks_exorcism_cb target = root }
+            }
         }
     }
 }
