@@ -25,7 +25,7 @@
  ks_cultivation_studies_completed_log_title: "Fin de la pratique des esprits-renards"
  completed_ks_cultivation_desc_second_perspective: "Vous avez terminé [GetActivityType('activity_ks_cultivation').GetName] à [ROOT.Var('education_destination').GetProvince.GetName]"
  completed_ks_cultivation_desc_third_perspective: "[owner.GetTitledFirstName|U] a terminé [owner.GetHerHis] [GetActivityType('activity_ks_cultivation').GetName] à [ROOT.Var('education_destination').GetProvince.GetName]"
- ks_cultivation_predicted_cost: "Le coût de [GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip] dépend principalement de votre choix de [activity_options|E]."
+ activity_ks_cultivation_predicted_cost: "Le coût de [GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip] dépend principalement de votre choix de [activity_options|E]."
  activity_ks_cultivation_desc: "Trouvez un lieu où pratiquer et perfectionner vos aptitudes d’esprit-renard."
  activity_ks_cultivation_host_desc: "$BULLET_WITH_TAB$Peut augmenter votre expérience de trait $trait_huxian_cultivation$\n$BULLET_WITH_TAB$Peut obtenir des points de [skill|E]\n$BULLET_WITH_TAB$Peut obtenir des [lifestyle_experience|E]\n$BULLET_WITH_TAB$Peut obtenir des [lifestyle_traits|E]\n"
  activity_ks_cultivation_guest_desc: ""

@@ -8,6 +8,25 @@
     max = 100
 }
 
+ks_karma_reward_scale = { value = ks_karma divide = 100 min = 0 }
+ks_karma_penalty_scale = { value = ks_karma divide = -100 min = 0 }
+
+# Keep the base effects in sync with the two karma modifiers.
+ks_karma_general_opinion_value = {
+    value = 0
+    add = { value = ks_karma_reward_scale multiply = 20 }
+    subtract = { value = ks_karma_penalty_scale multiply = 30 }
+}
+
+ks_karma_attraction_opinion_value = {
+    value = 0
+    add = { value = ks_karma_reward_scale multiply = 10 }
+    subtract = { value = ks_karma_penalty_scale multiply = 25 }
+}
+
+ks_karma_personal_scheme_value = { value = ks_karma multiply = 0.15 }
+ks_karma_hostile_scheme_value = { value = ks_karma_penalty_scale multiply = -12 }
+
 ks_tamamo_initial_demon_guard_stacks = {
     value = max_military_strength
     divide = 100 # Soldiers per stack of ks_demon_guard.

@@ -1,4 +1,25 @@
-﻿ks_resolve_devour = {
+﻿ks_devour_scheme_prep = {
+    if = {
+        limit = { ks_devour_can_resolve = yes }
+        save_scope_as = scheme
+        scheme_target_character = { save_scope_as = target }
+        save_scope_value_as = { name = follow_up_event value = event_id:ks_huxian_wars.0014 }
+        scheme_owner = {
+            save_scope_as = owner
+            trigger_event = scheme_critical_moments.0002
+        }
+    }
+}
+
+ks_resolve_devour = {
+    if = {
+        limit = { ks_devour_can_resolve = yes }
+        ks_execute_devour = yes
+    }
+    else = { end_scheme = yes }
+}
+
+ks_execute_devour = {
     save_scope_as = ks_scheme
     scheme_target_character = { save_scope_as = ks_scheme_target }
     scheme_owner = { save_scope_as = ks_scheme_owner }
@@ -30,7 +51,6 @@
                 add_trait = murderer
             }
             else = { ks_change_karma = { AMOUNT = -5 } }
-            trigger_event = ks_huxian_wars.0010
         }
         end_scheme = yes
         scope:ks_scheme_target ?= {
@@ -40,6 +60,7 @@
             }
             else = { death = { death_reason = death_mysterious } }
         }
+        scope:ks_scheme_owner ?= { trigger_event = ks_huxian_wars.0010 }
     }
     else = {
         scope:ks_scheme_owner = {
@@ -54,16 +75,23 @@ ks_resolve_steal_realm = {
     scheme_target_character = { save_scope_as = ks_usurp_target }
     scheme_owner = { save_scope_as = ks_usurp_actor }
     if = {
-        limit = { scope:ks_usurp_target ?= { ks_can_usurp_lover = { FOX = scope:ks_usurp_actor } } }
+        limit = {
+            exists = scope:ks_usurp_target
+            scope:ks_usurp_target = { ks_can_usurp_lover = { FOX = scope:ks_usurp_actor } }
+        }
+        save_scope_value_as = { name = ks_usurp_success value = no }
         random = {
             chance = scheme_success_chance
+            save_scope_value_as = { name = ks_usurp_success value = yes }
+        }
+        if = {
+            limit = { scope:ks_usurp_success = yes }
             scope:ks_usurp_actor = {
                 set_variable = { name = ks_usurp_target value = scope:ks_usurp_target years = 10 }
                 trigger_event = ks_huxian_wars.0012
             }
         }
-        if = {
-            limit = { NOT = { scope:ks_usurp_actor.var:ks_usurp_target ?= scope:ks_usurp_target } }
+        else = {
             scope:ks_usurp_actor = { trigger_event = ks_huxian_wars.0013 }
         }
     }

@@ -5,10 +5,11 @@ ks_tamamo.0001 = {
     hidden = yes
     immediate = {
         if = {
-            limit = { NOT = { has_global_variable = ks_tamamo_spawned } }
+            limit = { ks_nine_tails_slot_available = yes }
             set_global_variable = { name = ks_tamamo_spawned value = yes }
+            title:k_chrysanthemum_throne.holder ?= { save_scope_as = ks_tenno }
             create_character = {
-                name = ks_tamamo_name
+                name = ks_tamamo_given_name
                 age = 22
                 gender = female
                 dynasty = generate
@@ -29,8 +30,13 @@ ks_tamamo.0001 = {
             scope:ks_tamamo = {
                 copy_inheritable_appearance_from = character:ks_tamamo_dna_template
                 create_landless_adventurer_title_effect = { REASON = flag:runaway_allowed FLAVOR_CHAR = root }
+                dynasty = { set_dynasty_name = dynn_ks_tamamo }
+                house = { set_house_name = dynn_ks_tamamo }
                 add_character_flag = ks_tamamo_historical
-                set_relation_lover = { target = root reason = lover_seduced }
+                if = {
+                    limit = { scope:ks_tenno ?= { is_adult = yes } }
+                    set_relation_lover = { target = scope:ks_tenno reason = lover_seduced }
+                }
                 add_trait_xp = { trait = huxian_cultivation value = 100 }
                 ks_grant_dao_fruit = { ELEMENT = fire }
                 ks_grant_dao_fruit = { ELEMENT = metal }
@@ -52,6 +58,11 @@ ks_tamamo.0002 = {
     title = ks_tamamo.0002.t
     desc = ks_tamamo.0002.desc
     left_portrait = { character = scope:ks_tamamo }
+    right_portrait = {
+        trigger = { exists = scope:ks_tenno }
+        character = scope:ks_tenno
+        animation = idle
+    }
     option = {
         name = ks_tamamo.0002.a
         trigger = { scope:ks_tamamo ?= { is_ai = yes is_alive = yes is_playable_character = yes } }
@@ -93,17 +104,26 @@ ks_tamamo.0004 = {
     override_background = { reference = tgp_japan_throne_room }
     title = ks_tamamo.0004.t
     desc = ks_tamamo.0004.desc
+    left_portrait = {
+        character = root
+        animation = scheme
+    }
+    right_portrait = {
+        character = scope:ks_current_tenno
+        animation = idle
+    }
     trigger = {
         ks_uses_vanilla_timeline = yes
         is_ai = no
         this = global_var:ks_tamamo
         has_character_flag = ks_tamamo_selected_by_player
         NOT = { has_character_flag = ks_tamamo_claim_received }
+        exists = title:k_chrysanthemum_throne.holder
         global_var:ks_world_e_japan.holder ?= { is_alive = yes this != root }
     }
     immediate = {
         global_var:ks_world_e_japan.holder = { save_scope_as = ks_japan_ruler }
-        save_scope_as = ks_tamamo_at_court
+        title:k_chrysanthemum_throne.holder = { save_scope_as = ks_current_tenno }
     }
     option = {
         name = ks_tamamo.0004.a

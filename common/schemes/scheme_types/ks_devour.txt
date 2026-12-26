@@ -17,12 +17,15 @@
     base_maximum_success = t2_base_max_success_value
     phases_per_agent_charge = 1
     success_chance_growth_per_skill_point = t2_scgpsp_value
-    allow = { is_available_adult = yes ks_is_huxian = yes NOT = { has_character_flag = ks_devour_cooldown } }
+    allow = {
+        is_available_adult = yes
+        ks_is_huxian = yes
+    }
     valid = {
         is_incapable = no
         this != scope:target
         ks_is_huxian = yes
-        scope:target = { is_adult = yes }
+        scope:target ?= { is_alive = yes }
     }
     agent_leave_threshold = -25
     agent_join_chance = {
@@ -46,15 +49,21 @@
     }
     base_secrecy = { add = 80 }
     on_start = {
-        set_variable = { name = ks_completed_phases value = 0 }
         add_agent_slot = agent_assassin
         add_agent_slot = agent_infiltrator
         add_agent_slot = agent_alibi
-        scheme_owner = { add_character_flag = { flag = ks_devour_cooldown years = 5 } }
+        scheme_owner = { set_variable = { name = ks_devour_dated_cooldown value = yes years = 5 } }
     }
     on_monthly = { hostile_scheme_monthly_discovery_chance_effect = yes }
     on_phase_completed = {
-        change_variable = { name = ks_completed_phases add = 1 }
-        if = { limit = { var:ks_completed_phases >= 3 } ks_resolve_devour = yes }
+        suppress_scheme_follow_up_event_till_input_given_effect = yes
+    }
+    on_hud_click = { ks_devour_scheme_prep = yes }
+    on_semiyearly = {
+        if = {
+            limit = { scheme_owner = { is_ai = yes } }
+            ks_devour_scheme_prep = yes
+            purge_ai_scheme_slots_effect = yes
+        }
     }
 }

@@ -1,5 +1,4 @@
-﻿ks_fivefold_immortality = { icon = health_positive }
-ks_lifespan_debt = {
+﻿ks_lifespan_debt = {
     icon = health_negative
     stacking = yes
     health = -1
@@ -9,6 +8,11 @@ ks_karma_virtuous = {
     general_opinion = 20
     attraction_opinion = 10
     owned_personal_scheme_success_chance_add = 15
+    scale = {
+        value = ks_karma_reward_scale
+        display_mode = scaled
+        show_base_value = no
+    }
 }
 ks_karma_vile = {
     icon = character_negative
@@ -16,6 +20,11 @@ ks_karma_vile = {
     attraction_opinion = -25
     owned_personal_scheme_success_chance_add = -15
     owned_hostile_scheme_success_chance_add = -12
+    scale = {
+        value = ks_karma_penalty_scale
+        display_mode = scaled
+        show_base_value = no
+    }
 }
 ks_blessed_ruler = {
     icon = stewardship_positive

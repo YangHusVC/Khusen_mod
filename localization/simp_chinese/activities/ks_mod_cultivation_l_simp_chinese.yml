@@ -25,7 +25,7 @@
  ks_cultivation_studies_completed_log_title: "狐仙修炼结束"
  completed_ks_cultivation_desc_second_perspective: "你完成了在[ROOT.Var('education_destination').GetProvince.GetName]的[GetActivityType('activity_ks_cultivation').GetName]"
  completed_ks_cultivation_desc_third_perspective: "[owner.GetTitledFirstName|U]完成了[owner.GetHerHis]在[ROOT.Var('education_destination').GetProvince.GetName]的[GetActivityType('activity_ks_cultivation').GetName]"
- ks_cultivation_predicted_cost: "[GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip]的花费主要取决于你选择的[activity_options|E]。"
+ activity_ks_cultivation_predicted_cost: "[GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip]的花费主要取决于你选择的[activity_options|E]。"
  activity_ks_cultivation_desc: "寻找一个地方修行，提升作为狐仙的本领。"
  activity_ks_cultivation_host_desc: "$BULLET_WITH_TAB$可能升级你的$trait_huxian_cultivation$特质经验\n$BULLET_WITH_TAB$可能获得[skill|E]点数\n$BULLET_WITH_TAB$可能获得[lifestyle_experience|E]\n$BULLET_WITH_TAB$可能获得[lifestyle_traits|E]\n"
  activity_ks_cultivation_guest_desc: ""

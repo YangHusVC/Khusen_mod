@@ -26,9 +26,20 @@ Intentional vanilla overrides
    conditions. Keep the warrior_monks ID for existing regiments and for the
    exorcist event armies.
 
+3. <KHUSEN_DIR>\common\schemes\scheme_types\zz_ks_seduce_scheme.txt
+   Compare seduce with <CK3_DIR>\game\common\schemes\scheme_types\seduce_scheme.txt.
+   Preserve the Fire Dao Fruit check on negative rank modifiers only.
+
 If another mod overrides one of these same entries, only one definition will
 take effect. Adjusting the load order chooses which definition wins; keeping
 both mods' changes requires a compatibility patch.
+
+Local effects
+
+Compare ks_cultivation_intimacy_effect in
+<KHUSEN_DIR>\common\scripted_effects\ks_cultivation_intimacy_effects.txt with
+had_sex_with_effect in <CK3_DIR>\game\common\scripted_effects\00_romance_effects.txt.
+Keep the character-target checks before using scheme_target_character.
 
 After a CK3 update
 
@@ -39,3 +50,14 @@ enabled, verify that Abe no Yasunari joins the defender and commands his
 warrior monks in Tamamo-no-Mae's war. Without the DLC, the event chain and
 his reinforcements should not appear. Then repeat the relevant checks with
 any mods that change the same entries.
+
+Frozen localization
+
+Keep the Simplified Chinese ks_karma_counter_tt text verbatim unless the
+mod author explicitly asks to change it:
+善恶值反映善行或恶行对因果的影响，善有善报，恶有恶报。
+
+Do not rewrite existing localization without the mod author's request.
+Report any localization changes separately, listing each key, which languages
+changed, and what was added, changed, or removed.
+Do not surface vanilla character-flag tooltips for the Devour cooldown.

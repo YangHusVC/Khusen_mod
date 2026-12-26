@@ -1359,7 +1359,7 @@ ks_cultivation.1110 = {
 							chaste = medium_stress_impact_gain
 							lustful = medium_stress_impact_loss
 						}
-						had_sex_with_effect = {
+						ks_cultivation_intimacy_effect = {
 							CHARACTER = scope:beautiful_peasant
 							PREGNANCY_CHANCE = pregnancy_chance
 						}
@@ -1395,7 +1395,7 @@ ks_cultivation.1110 = {
 		name = ks_cultivation.1110.b
 		flavor = ks_cultivation.1110.b.tt
 		root={
-			had_sex_with_effect = {
+			ks_cultivation_intimacy_effect = {
 				CHARACTER = scope:beautiful_peasant
 				PREGNANCY_CHANCE = pregnancy_chance
 			}
@@ -2164,7 +2164,7 @@ ks_cultivation.1210 = {
 							chaste = medium_stress_impact_gain
 							lustful = medium_stress_impact_loss
 						}
-						had_sex_with_effect = {
+						ks_cultivation_intimacy_effect = {
 							CHARACTER = scope:monk
 							PREGNANCY_CHANCE = pregnancy_chance
 						}

@@ -2,19 +2,37 @@
     icon = icon_scheme_murder
     category = interaction_category_hostile
     scheme = ks_devour
+    desc = ks_devour_interaction_desc
     send_name = START_SCHEME
     auto_accept = yes
     ignores_pending_interaction_block = yes
     is_shown = {
         scope:actor != scope:recipient
-        scope:actor = { ks_is_huxian = yes }
-        scope:recipient = { is_adult = yes }
+        scope:actor = { has_trait = huxian_cultivation }
+        scope:recipient = { is_alive = yes }
     }
     is_valid_showing_failures_only = {
-        scope:actor = { can_start_scheme = { type = ks_devour target_character = scope:recipient } }
+        trigger_if = {
+            limit = { scope:actor = { has_variable = ks_devour_dated_cooldown } }
+            custom_tooltip = {
+                text = ks_devour_cooldown_until_tt
+                scope:actor = { NOT = { has_variable = ks_devour_dated_cooldown } }
+            }
+        }
+        trigger_else = {
+            scope:actor = { can_start_scheme = { type = ks_devour target_character = scope:recipient } }
+        }
         scope:recipient = { in_diplomatic_range = scope:actor }
     }
     on_accept = {
-        scope:actor = { start_scheme = { type = ks_devour target_character = scope:recipient } }
+        scope:actor = {
+            if = {
+                limit = {
+                    ks_devour_cooldown_ready = yes
+                    can_start_scheme = { type = ks_devour target_character = scope:recipient }
+                }
+                start_scheme = { type = ks_devour target_character = scope:recipient }
+            }
+        }
     }
 }

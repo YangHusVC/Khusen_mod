@@ -25,7 +25,7 @@
  ks_cultivation_studies_completed_log_title: "Fox Spirit Cultivation Completed"
  completed_ks_cultivation_desc_second_perspective: "You completed [GetActivityType('activity_ks_cultivation').GetName] in [ROOT.Var('education_destination').GetProvince.GetName]"
  completed_ks_cultivation_desc_third_perspective: "[owner.GetTitledFirstName|U] completed [owner.GetHerHis] [GetActivityType('activity_ks_cultivation').GetName] in [ROOT.Var('education_destination').GetProvince.GetName]"
- ks_cultivation_predicted_cost: "The cost of [GetActivityType('activity_ks_cultivation').GetNameNoTooltip] mainly depends on the [activity_options|E] you choose."
+ activity_ks_cultivation_predicted_cost: "The cost of [GetActivityType('activity_ks_cultivation').GetNameNoTooltip] mainly depends on the [activity_options|E] you choose."
  activity_ks_cultivation_desc: "Find a place to cultivate and improve your abilities as a Fox Spirit."
  activity_ks_cultivation_host_desc: "$BULLET_WITH_TAB$May upgrade your $trait_huxian_cultivation$ trait experience\n$BULLET_WITH_TAB$May gain [skill|E] points\n$BULLET_WITH_TAB$May gain [lifestyle_experience|E]\n$BULLET_WITH_TAB$May gain [lifestyle_traits|E]\n"
  activity_ks_cultivation_guest_desc: ""

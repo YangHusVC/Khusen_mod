@@ -1,5 +1,5 @@
 ﻿on_game_start = { on_actions = { ks_register_world_titles } }
-on_game_start_after_lobby = { on_actions = { ks_register_world_titles ks_migrate_wuxing_save } }
+on_game_start_after_lobby = { on_actions = { ks_register_world_titles ks_migrate_wuxing_save ks_migrate_nine_tails ks_migrate_karma_scaling } }
 
 ks_register_world_titles = {
     effect = {
@@ -19,20 +19,53 @@ ks_register_world_titles = {
     }
 }
 
-yearly_global_pulse = { on_actions = { ks_migrate_wuxing_save } }
+yearly_global_pulse = { on_actions = { ks_migrate_wuxing_save ks_migrate_nine_tails ks_migrate_karma_scaling } }
+
+# Old saves may already have a living Greatest Huxian without the one-time marker.
+ks_migrate_nine_tails = {
+    trigger = { NOT = { has_global_variable = ks_nine_tails_ranks_migrated } }
+    effect = {
+        every_living_character = {
+            limit = { has_trait = ks_greatest_huxian has_trait = ks_nine_tailed }
+            remove_trait = ks_nine_tailed
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_global_variable = ks_tamamo_spawned
+                    any_living_character = { has_trait = ks_greatest_huxian }
+                }
+            }
+            set_global_variable = { name = ks_nine_tails_claimed value = yes }
+        }
+        set_global_variable = { name = ks_nine_tails_ranks_migrated value = yes }
+    }
+}
 
 ks_migrate_wuxing_save = {
     trigger = { NOT = { has_global_variable = ks_ascension_migrated } }
     effect = {
         every_living_character = {
-            limit = {
-                OR = {
-                    has_trait = ks_fivefold_attainment
-                    any_owned_story = { story_type = ks_dao_story }
-                }
-            }
+            limit = { any_owned_story = { story_type = ks_dao_story } }
             ks_migrate_wuxing_character = yes
         }
         set_global_variable = { name = ks_ascension_migrated value = yes }
+    }
+}
+
+ks_migrate_karma_scaling = {
+    trigger = { NOT = { has_global_variable = ks_karma_scaling_migrated } }
+    effect = {
+        every_living_character = {
+            limit = {
+                OR = {
+                    has_variable = ks_karma
+                    has_character_modifier = ks_karma_virtuous
+                    has_character_modifier = ks_karma_vile
+                }
+            }
+            ks_refresh_karma = yes
+        }
+        set_global_variable = { name = ks_karma_scaling_migrated value = yes }
     }
 }

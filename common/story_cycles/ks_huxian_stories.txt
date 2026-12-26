@@ -10,14 +10,15 @@
             label = "ks_karma_label"
             min_label = "ks_karma_evil"
             max_label = "ks_karma_good"
+            tooltip = "ks_karma_slider_tt"
         }
         decisions = { ks_seek_dao_decision ks_transmit_dao_decision ks_nine_tails_decision ks_fivefold_attainment_decision ks_atone_decision }
         modifiers = {
-            ks_karma_virtuous ks_karma_vile ks_fivefold_immortality ks_lifespan_debt ks_dao_dispersed
+            ks_karma_virtuous ks_karma_vile ks_lifespan_debt ks_dao_dispersed
             ks_seed_metal ks_seed_wood ks_seed_water ks_seed_fire ks_seed_earth
             ks_fruit_metal ks_fruit_wood ks_fruit_water ks_fruit_fire ks_fruit_earth
         }
-        traits = { huxian_blood huxian_cultivation ks_nine_tailed ks_greatest_huxian ks_fivefold_attainment }
+        traits = { huxian_cultivation }
     }
     on_setup = {
         set_variable = { name = ks_karma value = story_owner.ks_karma }
@@ -29,7 +30,7 @@
             story_owner = {
                 ks_is_huxian = yes
                 ks_karma <= -60
-                is_landed = yes
+                ks_has_occupiable_domain = yes
                 is_independent_ruler = yes
                 is_at_war = no
             }

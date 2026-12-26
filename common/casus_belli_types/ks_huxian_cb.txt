@@ -14,12 +14,14 @@
 
     allowed_for_character = {
         exists = var:ks_usurp_target
+    }
+    allowed_for_character_display_regardless = {
         ks_can_start_claim_war = yes
     }
     allowed_against_character = {
-        scope:attacker.var:ks_usurp_target ?= scope:defender
+        exists = scope:attacker.var:ks_usurp_target
+        scope:attacker.var:ks_usurp_target = scope:defender
         is_landed = yes
-        scope:attacker.top_liege != scope:defender.top_liege
     }
     on_declaration = {
         on_declared_war = yes
@@ -84,7 +86,13 @@ ks_exorcism_cb = {
     on_defeat = { on_defeat_aggressive_war_effect = yes }
 
     allowed_for_character = { has_character_flag = ks_exorcist_character is_landless_adventurer = yes }
-    allowed_against_character = { ks_is_huxian = yes ks_karma <= -60 }
+    allowed_against_character = {
+        ks_has_occupiable_domain = yes
+        ks_is_huxian = yes
+        ks_karma <= -60
+    }
+    valid_to_start = { scope:defender = { ks_has_occupiable_domain = yes } }
+    should_invalidate = { NOT = { scope:defender ?= { ks_has_occupiable_domain = yes } } }
     on_declaration = { on_declared_war = yes }
     on_victory_desc = ks_exorcism_cb_victory
     on_victory = {

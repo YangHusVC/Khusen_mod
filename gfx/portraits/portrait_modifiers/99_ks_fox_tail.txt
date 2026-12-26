@@ -17,7 +17,7 @@
 			modifier = {
 				add = 100
 				exists = this
-				OR = { has_trait = ks_nine_tailed has_trait = ks_fivefold_attainment }
+				OR = { ks_has_nine_tail_lineage = yes has_trait = ks_fivefold_attainment }
 			}
 		}
 	}
@@ -37,7 +37,7 @@
 			modifier = {
 				add = 100
 				exists = this
-				NOR = { has_trait = ks_nine_tailed has_trait = ks_fivefold_attainment }
+				NOR = { ks_has_nine_tail_lineage = yes has_trait = ks_fivefold_attainment }
 				portrait_fox_ears_trigger = { CULTURE_FLAG = huxian }
 			}
 		}

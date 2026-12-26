@@ -1,5 +1,6 @@
 ﻿ks_become_nine_tailed = {
-    add_trait = ks_nine_tailed
+    set_global_variable = { name = ks_nine_tails_claimed value = yes }
+    if = { limit = { has_trait = ks_nine_tailed } remove_trait = ks_nine_tailed }
     add_trait = ks_greatest_huxian
     ks_ensure_huxian_story = yes
     ks_spawn_demon_guard = { STACKS = $STACKS$ }
@@ -126,7 +127,7 @@ ks_take_realm = {
 ks_start_exorcism = {
     if = {
         limit = {
-            is_landed = yes
+            ks_has_occupiable_domain = yes
             is_at_war = no
             is_independent_ruler = yes
             exists = location

@@ -823,6 +823,7 @@ types SituationList
 
 							noprogresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
 							progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+							filter_mouse = all
 
 							min = "[StoryCycleCounterVisualization.GetMinValue]"
 							max = "[StoryCycleCounterVisualization.GetMaxValue]"

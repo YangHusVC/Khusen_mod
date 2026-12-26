@@ -2,7 +2,7 @@
     OR = {
         has_trait = huxian_blood
         has_trait = huxian_cultivation
-        has_trait = ks_nine_tailed
+        ks_has_nine_tail_lineage = yes
         culture = culture:huxian
         culture = { has_cultural_tradition = tradition_ks_huxian }
     }
@@ -12,20 +12,37 @@ ks_can_start_claim_war = {
     NOT = { has_trait = ks_fivefold_attainment }
 }
 
+ks_has_occupiable_domain = {
+    is_landed = yes
+    any_held_county = { always = yes }
+}
+
+ks_devour_can_resolve = {
+    scheme_type = ks_devour
+    scheme_owner ?= { is_alive = yes }
+    scheme_target_character ?= { is_alive = yes }
+}
+
+ks_devour_cooldown_ready = {
+    NOT = { has_variable = ks_devour_dated_cooldown }
+}
+
 ks_can_seek_dao = {
-    ks_is_huxian = yes
     is_available_adult = yes
     NOT = { has_character_flag = ks_dao_dispersed }
-    OR = {
-        has_trait_xp = { trait = huxian_cultivation value >= 100 }
-        AND = {
-            has_trait_xp = { trait = huxian_cultivation value >= 30 }
-            OR = {
-                has_character_modifier = ks_seed_metal has_character_modifier = ks_seed_wood has_character_modifier = ks_seed_water has_character_modifier = ks_seed_fire has_character_modifier = ks_seed_earth
-            }
-        }
-    }
+    has_trait_xp = { trait = huxian_cultivation value >= 100 }
     ks_has_all_dao_fruits = no
+}
+
+ks_nine_tails_slot_available = {
+    NOR = {
+        has_global_variable = ks_nine_tails_claimed
+        has_global_variable = ks_tamamo_spawned
+    }
+    trigger_if = {
+        limit = { NOT = { has_global_variable = ks_nine_tails_ranks_migrated } }
+        NOT = { any_living_character = { has_trait = ks_greatest_huxian } }
+    }
 }
 
 ks_has_all_dao_fruits = {
@@ -55,36 +72,40 @@ ks_acute_dao_triangle = {
 ks_can_seek_element = {
     ks_can_seek_dao = yes
     NOT = { has_character_modifier = ks_fruit_$ELEMENT$ }
-    OR = {
-        has_character_modifier = ks_seed_$ELEMENT$
-        has_trait_xp = { trait = huxian_cultivation value >= 100 }
-    }
 }
 
 ks_can_transmit_dao_to = {
-    is_alive = yes
-    any_ancestor = { this = $TEACHER$ }
+    custom_tooltip = { text = is_alive_filter is_alive = yes }
+    custom_tooltip = {
+        text = GetDescendantSynonym_descendant
+        any_ancestor = { this = $TEACHER$ }
+    }
     OR = {
         has_trait = huxian_blood
         has_trait = huxian_cultivation
-        has_trait = ks_nine_tailed
+        ks_has_nine_tail_lineage = yes
         culture = { has_cultural_tradition = tradition_ks_huxian }
     }
     NOT = { has_character_flag = ks_dao_dispersed }
 }
 
-ks_has_active_longevity = {
-    has_trait = ks_longevity
-    has_variable = ks_longevity_days
-    var:ks_longevity_days > 0
+ks_has_nine_tail_lineage = {
+    OR = {
+        has_trait = ks_nine_tailed
+        has_trait = ks_greatest_huxian
+    }
+}
+
+ks_can_renew_longevity = {
+    has_character_modifier = ks_fruit_wood
 }
 
 ks_can_offer_lifespan = {
     is_adult = no
-    is_alive = yes
+    custom_tooltip = { text = is_alive_filter is_alive = yes }
     OR = {
         is_courtier_of = $OFFERER$
-        imprisoner ?= $OFFERER$
+        is_imprisoned_by = $OFFERER$
     }
 }
 
@@ -102,10 +123,6 @@ ks_can_usurp_lover = {
         has_relation_lover = $FOX$
         has_relation_soulmate = $FOX$
     }
-}
-
-ks_has_dao_heir = {
-    any_living_character = { ks_can_transmit_dao_to = { TEACHER = $TEACHER$ } }
 }
 
 ks_has_lifespan_candidate = {

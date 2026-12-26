@@ -27,6 +27,15 @@ ks_huxian_wars.0010 = {
     override_background = { reference = dungeon }
     title = ks_huxian_wars.0010.t
     desc = ks_huxian_wars.0010.desc
+    left_portrait = {
+        character = root
+        animation = scheme
+    }
+    right_portrait = {
+        character = scope:ks_scheme_target
+        animation = dead
+        animate_if_dead = yes
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -36,6 +45,14 @@ ks_huxian_wars.0011 = {
     override_background = { reference = dungeon }
     title = ks_huxian_wars.0011.t
     desc = ks_huxian_wars.0011.desc
+    left_portrait = {
+        character = root
+        animation = scheme
+    }
+    right_portrait = {
+        character = scope:ks_scheme_target
+        animation = idle
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -45,6 +62,14 @@ ks_huxian_wars.0012 = {
     override_background = { reference = tgp_chinese_corridor_night }
     title = ks_huxian_wars.0012.t
     desc = ks_huxian_wars.0012.desc
+    left_portrait = {
+        character = root
+        animation = scheme
+    }
+    right_portrait = {
+        character = scope:ks_usurp_target
+        animation = idle
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -54,5 +79,35 @@ ks_huxian_wars.0013 = {
     override_background = { reference = tgp_chinese_corridor_night }
     title = ks_huxian_wars.0013.t
     desc = ks_huxian_wars.0013.desc
+    left_portrait = {
+        character = root
+        animation = worry
+    }
+    right_portrait = {
+        character = scope:ks_usurp_target
+        animation = idle
+    }
     option = { name = ks_wuxing_acknowledge }
+}
+
+ks_huxian_wars.0014 = {
+    type = character_event
+    hidden = yes
+    immediate = {
+        every_scheme = {
+            limit = { this = scope:scheme ks_devour_can_resolve = yes }
+            ks_resolve_devour = yes
+        }
+    }
+}
+
+ks_huxian_wars.0015 = {
+    type = character_event
+    hidden = yes
+    immediate = {
+        every_scheme = {
+            limit = { this = scope:scheme scheme_type = ks_steal_realm }
+            ks_resolve_steal_realm = yes
+        }
+    }
 }

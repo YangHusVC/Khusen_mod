@@ -6,6 +6,10 @@ ks_wuxing.0001 = {
     override_background = { reference = tgp_study_asia }
     title = ks_wuxing.0001.t
     desc = ks_wuxing.0001.desc
+    left_portrait = {
+        character = root
+        animation = thinking
+    }
     option = {
         name = {
             trigger = { has_character_modifier = ks_seed_metal }
@@ -75,6 +79,10 @@ ks_wuxing.0002 = {
     override_background = { reference = tgp_study_asia }
     title = ks_wuxing.0002.t
     desc = ks_wuxing.0002.desc
+    left_portrait = {
+        character = root
+        animation = admiration
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -84,6 +92,10 @@ ks_wuxing.0003 = {
     override_background = { reference = tgp_study_asia }
     title = ks_wuxing.0003.t
     desc = ks_wuxing.0003.desc
+    left_portrait = {
+        character = root
+        animation = thinking
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -93,6 +105,10 @@ ks_wuxing.0006 = {
     override_background = { reference = wilderness_mountains }
     title = ks_wuxing.0006.t
     desc = ks_wuxing.0006.desc
+    left_portrait = {
+        character = root
+        animation = personality_bold
+    }
     option = { name = ks_wuxing_acknowledge }
 }
 
@@ -101,12 +117,28 @@ ks_wuxing.0004 = {
     theme = learning
     title = ks_wuxing.0004.t
     desc = ks_wuxing.0004.desc
+    left_portrait = {
+        character = root
+        animation = happy_teacher
+    }
+    right_portrait = {
+        character = scope:ks_dao_heir
+        animation = interested
+    }
 
-    trigger = { scope:ks_dao_heir ?= { ks_can_transmit_dao_to = { TEACHER = root } } }
+    trigger = {
+        exists = scope:ks_dao_heir
+        scope:ks_dao_heir = { ks_can_transmit_dao_to = { TEACHER = root } }
+    }
 
     option = {
         name = ks_wuxing.0004.a
-        trigger = { scope:ks_dao_heir ?= { ks_can_transmit_dao_to = { TEACHER = root } } }
+        trigger = {
+            ks_has_dao_fruit = yes
+            NOT = { has_character_flag = ks_dao_dispersed }
+            exists = scope:ks_dao_heir
+            scope:ks_dao_heir = { ks_can_transmit_dao_to = { TEACHER = root } }
+        }
         ks_transmit_dao = { HEIR = scope:ks_dao_heir }
     }
     option = { name = ks_wuxing_cancel }
@@ -119,14 +151,27 @@ ks_wuxing.0005 = {
     override_background = { reference = dungeon }
     title = ks_wuxing.0005.t
     desc = ks_wuxing.0005.desc
+    left_portrait = {
+        character = root
+        animation = scheme
+    }
+    right_portrait = {
+        character = scope:ks_lifespan_offering
+        animation = idle
+    }
 
-    trigger = { scope:ks_lifespan_offering ?= { ks_can_offer_lifespan = { OFFERER = root } } }
+    trigger = {
+        ks_can_renew_longevity = yes
+        exists = scope:ks_lifespan_offering
+        scope:ks_lifespan_offering = { ks_can_offer_lifespan = { OFFERER = root } }
+    }
 
     option = {
         name = ks_wuxing.0005.a
         trigger = {
-            ks_has_active_longevity = yes
-            scope:ks_lifespan_offering ?= { ks_can_offer_lifespan = { OFFERER = root } }
+            ks_can_renew_longevity = yes
+            exists = scope:ks_lifespan_offering
+            scope:ks_lifespan_offering = { ks_can_offer_lifespan = { OFFERER = root } }
         }
         ks_offer_lifespan = { TARGET = scope:ks_lifespan_offering }
     }
@@ -139,26 +184,42 @@ ks_wuxing.0007 = {
     theme = learning
     title = ks_wuxing.0007.t
     desc = ks_wuxing.0007.desc
+    left_portrait = {
+        character = root
+        animation = thinking
+    }
     option = {
         name = ks_atone_10
-        trigger = { has_trait_xp = { trait = huxian_cultivation value >= 10 } }
+        trigger = {
+            ks_karma < 0
+            has_trait_xp = { trait = huxian_cultivation value >= 10 }
+        }
         custom_tooltip = ks_atone_cost_10_tt
         hidden_effect = { add_trait_xp = { trait = huxian_cultivation value = -10 } }
         ks_atone = { PIETY = 50 KARMA = 5 }
     }
     option = {
         name = ks_atone_20
-        trigger = { has_trait_xp = { trait = huxian_cultivation value >= 20 } }
+        trigger = {
+            ks_karma < 0
+            has_trait_xp = { trait = huxian_cultivation value >= 20 }
+        }
         custom_tooltip = ks_atone_cost_20_tt
         hidden_effect = { add_trait_xp = { trait = huxian_cultivation value = -20 } }
         ks_atone = { PIETY = 100 KARMA = 10 }
     }
     option = {
         name = ks_atone_50
-        trigger = { has_trait_xp = { trait = huxian_cultivation value >= 50 } }
+        trigger = {
+            ks_karma < 0
+            has_trait_xp = { trait = huxian_cultivation value >= 50 }
+        }
         custom_tooltip = ks_atone_cost_50_tt
         hidden_effect = { add_trait_xp = { trait = huxian_cultivation value = -50 } }
         ks_atone = { PIETY = 250 KARMA = 25 }
     }
-    option = { name = ks_wuxing_cancel }
+    option = {
+        name = ks_wuxing_cancel
+        hidden_effect = { remove_decision_cooldown = ks_atone_decision }
+    }
 }

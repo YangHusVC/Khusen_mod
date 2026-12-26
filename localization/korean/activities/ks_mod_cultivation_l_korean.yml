@@ -25,7 +25,7 @@
  ks_cultivation_studies_completed_log_title: "호선 수련 종료"
  completed_ks_cultivation_desc_second_perspective: "당신은 [ROOT.Var('education_destination').GetProvince.GetName]에서 [GetActivityType('activity_ks_cultivation').GetName]을 완료했습니다"
  completed_ks_cultivation_desc_third_perspective: "[owner.GetTitledFirstName|U]는 [owner.GetHerHis]가 [ROOT.Var('education_destination').GetProvince.GetName]에서 [GetActivityType('activity_ks_cultivation').GetName]을 완료했습니다"
- ks_cultivation_predicted_cost: "[GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip]의 비용은 선택한 [activity_options|E]에 따라 달라집니다."
+ activity_ks_cultivation_predicted_cost: "[GetActivityType( 'activity_ks_cultivation' ).GetNameNoTooltip]의 비용은 선택한 [activity_options|E]에 따라 달라집니다."
  activity_ks_cultivation_desc: "장소를 찾아 수련하며 호선으로서의 능력을 향상시킵니다."
  activity_ks_cultivation_host_desc: "$BULLET_WITH_TAB$$trait_huxian_cultivation$ 특성 경험치를 올릴 수 있습니다\n$BULLET_WITH_TAB$[skill|E] 점수를 얻을 수 있습니다\n$BULLET_WITH_TAB$[lifestyle_experience|E]를 얻을 수 있습니다\n$BULLET_WITH_TAB$[lifestyle_traits|E]를 얻을 수 있습니다\n"
  activity_ks_cultivation_guest_desc: ""

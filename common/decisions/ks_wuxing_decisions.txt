@@ -3,10 +3,35 @@
     desc = ks_seek_dao_decision_desc
     selection_tooltip = ks_seek_dao_decision_tooltip
     ai_check_interval = 0
-    is_shown = { ks_is_huxian = yes NOT = { has_character_flag = ks_dao_dispersed } }
-    is_valid = { ks_can_seek_dao = yes }
+    is_shown = {
+        has_trait = huxian_cultivation
+        NOT = { has_character_flag = ks_dao_dispersed }
+        ks_has_all_dao_fruits = no
+    }
+    is_valid_showing_failures_only = {
+        is_available_adult = yes
+        has_trait_xp = { trait = huxian_cultivation value >= 100 }
+    }
     effect = { trigger_event = ks_wuxing.0001 }
     ai_will_do = { base = 0 }
+}
+
+ks_debug_cultivation_xp_decision = {
+    decision_group_type = debug
+    picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+    title = trait_huxian_cultivation
+    desc = trait_huxian_cultivation
+    selection_tooltip = trait_huxian_cultivation
+    confirm_text = ks_wuxing_acknowledge
+    ai_check_interval = 0
+    is_shown = {
+        debug_only = yes
+        is_ai = no
+        has_trait = huxian_cultivation
+    }
+    effect = {
+        add_trait_xp = { trait = huxian_cultivation value = 100 }
+    }
 }
 
 ks_ai_seek_metal_decision = {
@@ -14,7 +39,7 @@ ks_ai_seek_metal_decision = {
     desc = ks_ai_seek_metal_decision_desc
     selection_tooltip = ks_ai_seek_metal_decision_tooltip
     ai_check_interval = 36
-    is_shown = { is_ai = yes ks_can_seek_element = { ELEMENT = metal } }
+    is_shown = { is_ai = yes }
     is_valid = { ks_can_seek_element = { ELEMENT = metal } }
     effect = { ks_attempt_dao = { ELEMENT = metal } }
     ai_will_do = { base = 60 }
@@ -25,7 +50,7 @@ ks_ai_seek_wood_decision = {
     desc = ks_ai_seek_wood_decision_desc
     selection_tooltip = ks_ai_seek_wood_decision_tooltip
     ai_check_interval = 36
-    is_shown = { is_ai = yes ks_can_seek_element = { ELEMENT = wood } }
+    is_shown = { is_ai = yes }
     is_valid = { ks_can_seek_element = { ELEMENT = wood } }
     effect = { ks_attempt_dao = { ELEMENT = wood } }
     ai_will_do = { base = 60 }
@@ -36,7 +61,7 @@ ks_ai_seek_water_decision = {
     desc = ks_ai_seek_water_decision_desc
     selection_tooltip = ks_ai_seek_water_decision_tooltip
     ai_check_interval = 36
-    is_shown = { is_ai = yes ks_can_seek_element = { ELEMENT = water } }
+    is_shown = { is_ai = yes }
     is_valid = { ks_can_seek_element = { ELEMENT = water } }
     effect = { ks_attempt_dao = { ELEMENT = water } }
     ai_will_do = { base = 60 }
@@ -47,7 +72,7 @@ ks_ai_seek_fire_decision = {
     desc = ks_ai_seek_fire_decision_desc
     selection_tooltip = ks_ai_seek_fire_decision_tooltip
     ai_check_interval = 36
-    is_shown = { is_ai = yes ks_can_seek_element = { ELEMENT = fire } }
+    is_shown = { is_ai = yes }
     is_valid = { ks_can_seek_element = { ELEMENT = fire } }
     effect = { ks_attempt_dao = { ELEMENT = fire } }
     ai_will_do = { base = 60 }
@@ -58,7 +83,7 @@ ks_ai_seek_earth_decision = {
     desc = ks_ai_seek_earth_decision_desc
     selection_tooltip = ks_ai_seek_earth_decision_tooltip
     ai_check_interval = 36
-    is_shown = { is_ai = yes ks_can_seek_element = { ELEMENT = earth } }
+    is_shown = { is_ai = yes }
     is_valid = { ks_can_seek_element = { ELEMENT = earth } }
     effect = { ks_attempt_dao = { ELEMENT = earth } }
     ai_will_do = { base = 60 }
@@ -70,7 +95,7 @@ ks_end_longevity_decision = {
     selection_tooltip = ks_end_longevity_decision_tooltip
     ai_check_interval = 0
     is_shown = { has_trait = ks_longevity }
-    is_valid = { is_available_adult = yes }
+    is_valid_showing_failures_only = { is_capable_adult = yes }
     effect = { ks_end_longevity = yes }
     ai_will_do = { base = 0 }
 }
@@ -80,10 +105,14 @@ ks_offer_lifespan_decision = {
     desc = ks_offer_lifespan_decision_desc
     selection_tooltip = ks_offer_lifespan_decision_tooltip
     ai_check_interval = 0
-    is_shown = { ks_has_active_longevity = yes }
-    is_valid = {
+    is_shown = { ks_can_renew_longevity = yes }
+    is_valid_showing_failures_only = {
         is_available_adult = yes
-        ks_has_lifespan_candidate = yes
+        trigger_if = {
+            limit = { exists = scope:selected_item }
+            scope:selected_item = { ks_can_offer_lifespan = { OFFERER = root } }
+        }
+        trigger_else = { ks_has_lifespan_candidate = yes }
     }
     widget = {
         gui = "decision_view_widget_select_character"
@@ -109,7 +138,11 @@ ks_offer_lifespan_decision = {
     }
     effect = {
         if = {
-            limit = { scope:selected_item ?= { ks_can_offer_lifespan = { OFFERER = root } } }
+            limit = {
+                exists = scope:selected_item
+                ks_can_renew_longevity = yes
+                scope:selected_item = { ks_can_offer_lifespan = { OFFERER = root } }
+            }
             scope:selected_item = { save_scope_as = ks_lifespan_offering }
             trigger_event = ks_wuxing.0005
         }
@@ -123,9 +156,12 @@ ks_transmit_dao_decision = {
     selection_tooltip = ks_transmit_dao_decision_tooltip
     ai_check_interval = 0
     is_shown = { ks_has_dao_fruit = yes NOT = { has_character_flag = ks_dao_dispersed } }
-    is_valid = {
+    is_valid_showing_failures_only = {
         is_available_adult = yes
-        ks_has_dao_heir = { TEACHER = root }
+        trigger_if = {
+            limit = { exists = scope:selected_item }
+            scope:selected_item = { ks_can_transmit_dao_to = { TEACHER = root } }
+        }
     }
     widget = {
         gui = "decision_view_widget_select_character"
@@ -133,16 +169,42 @@ ks_transmit_dao_decision = {
         show_from_start = yes
         decision_to_second_step_button = "SELECT"
         setup_items = {
-            every_living_character = {
-                limit = { ks_can_transmit_dao_to = { TEACHER = scope:actor } }
-                add_to_list = item_list
+            # Build the picker from the family tree, not all living characters.
+            scope:actor = {
+                add_to_list = ks_dao_visited
+                add_to_list = ks_dao_frontier
+            }
+            while = {
+                limit = { any_in_list = { list = ks_dao_frontier } }
+                every_in_list = {
+                    list = ks_dao_frontier
+                    every_child = {
+                        even_if_dead = yes
+                        limit = { NOT = { is_in_list = ks_dao_visited } }
+                        add_to_list = ks_dao_visited
+                        add_to_list = ks_dao_next_generation
+                        if = {
+                            limit = { ks_can_transmit_dao_to = { TEACHER = scope:actor } }
+                            add_to_list = item_list
+                        }
+                    }
+                    remove_from_list = ks_dao_frontier
+                }
+                every_in_list = {
+                    list = ks_dao_next_generation
+                    add_to_list = ks_dao_frontier
+                    remove_from_list = ks_dao_next_generation
+                }
             }
         }
         is_item_valid = { ks_can_transmit_dao_to = { TEACHER = scope:actor } }
     }
     effect = {
         if = {
-            limit = { scope:selected_item ?= { ks_can_transmit_dao_to = { TEACHER = root } } }
+            limit = {
+                exists = scope:selected_item
+                scope:selected_item = { ks_can_transmit_dao_to = { TEACHER = root } }
+            }
             scope:selected_item = { save_scope_as = ks_dao_heir }
             trigger_event = ks_wuxing.0004
         }
@@ -157,16 +219,25 @@ ks_nine_tails_decision = {
     selection_tooltip = ks_nine_tails_decision_tooltip
     ai_check_interval = 36
     is_shown = {
-        ks_is_huxian = yes
+        has_trait = huxian_cultivation
         NOR = { has_trait = ks_greatest_huxian has_trait = ks_fivefold_attainment }
+        ks_nine_tails_slot_available = yes
     }
+    is_valid_showing_failures_only = { is_available_adult = yes }
     is_valid = {
-        is_available_adult = yes
-        NOT = { has_trait = ks_fivefold_attainment }
-        ks_acute_dao_triangle = yes
+        custom_tooltip = {
+            text = ks_nine_tails_dao_requirement_tt
+            ks_acute_dao_triangle = yes
+        }
         has_trait_xp = { trait = huxian_cultivation value >= 100 }
     }
-    effect = { ks_become_nine_tailed = { STACKS = 4 } trigger_event = ks_wuxing.0006 }
+    effect = {
+        if = {
+            limit = { ks_nine_tails_slot_available = yes }
+            ks_become_nine_tailed = { STACKS = 40 } # 100 soldiers per stack.
+            trigger_event = ks_wuxing.0006
+        }
+    }
     ai_will_do = { base = 100 }
 }
 
@@ -205,20 +276,25 @@ ks_fivefold_attainment_decision = {
         OR = {
             has_trait = ks_fivefold_attainment
             AND = {
-                ks_is_huxian = yes
+                has_trait = huxian_cultivation
                 NOT = { has_trait = ks_greatest_huxian }
                 NOT = { has_character_flag = ks_dao_dispersed }
             }
         }
     }
+    is_valid_showing_failures_only = {
+        trigger_if = {
+            limit = { has_trait = ks_fivefold_attainment }
+            is_capable_adult = yes
+        }
+        trigger_else = { is_available_adult = yes }
+    }
     is_valid = {
-        is_available_adult = yes
-        OR = {
-            has_trait = ks_fivefold_attainment
-            AND = {
+        trigger_if = {
+            limit = { NOT = { has_trait = ks_fivefold_attainment } }
+            custom_tooltip = {
+                text = ks_fivefold_dao_requirement_tt
                 ks_has_all_dao_fruits = yes
-                NOT = { has_trait = ks_greatest_huxian }
-                NOT = { has_character_flag = ks_dao_dispersed }
             }
         }
     }
@@ -229,7 +305,7 @@ ks_fivefold_attainment_decision = {
         }
         else = {
             add_trait = ks_fivefold_attainment
-            add_character_modifier = ks_fivefold_immortality
+            hidden_effect = { set_immortal_age = 16 }
             ks_ensure_huxian_story = yes
         }
     }
@@ -242,8 +318,19 @@ ks_atone_decision = {
     desc = ks_atone_decision_desc
     selection_tooltip = ks_atone_decision_tooltip
     ai_check_interval = 0
-    is_shown = { ks_is_huxian = yes }
-    is_valid = { is_available_adult = yes has_trait_xp = { trait = huxian_cultivation value >= 10 } }
+    cooldown = { years = 1 }
+    is_shown = {
+        has_trait = huxian_cultivation
+        any_owned_story = { story_type = ks_huxian_story }
+    }
+    is_valid_showing_failures_only = {
+        is_available_adult = yes
+        custom_tooltip = {
+            text = ks_atone_decision_tooltip
+            ks_karma < 0
+        }
+        has_trait_xp = { trait = huxian_cultivation value >= 10 }
+    }
     effect = { trigger_event = ks_wuxing.0007 }
     ai_will_do = { base = 0 }
 }

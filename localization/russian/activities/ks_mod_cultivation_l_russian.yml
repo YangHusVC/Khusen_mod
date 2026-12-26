@@ -25,7 +25,7 @@
  ks_cultivation_studies_completed_log_title: "Завершение практики лисьего духа"
  completed_ks_cultivation_desc_second_perspective: "Вы завершили [GetActivityType('activity_ks_cultivation').GetName] в [ROOT.Var('education_destination').GetProvince.GetName]"
  completed_ks_cultivation_desc_third_perspective: "[owner.GetTitledFirstName|U] завершил [owner.GetHerHis] [GetActivityType('activity_ks_cultivation').GetName] в [ROOT.Var('education_destination').GetProvince.GetName]"
- ks_cultivation_predicted_cost: "Стоимость [GetActivityType('activity_ks_cultivation').GetNameNoTooltip] зависит от выбранного [activity_options|E]."
+ activity_ks_cultivation_predicted_cost: "Стоимость [GetActivityType('activity_ks_cultivation').GetNameNoTooltip] зависит от выбранного [activity_options|E]."
  activity_ks_cultivation_desc: "Найдите место для практики, чтобы развить свои способности лисьего духа."
  activity_ks_cultivation_host_desc: "$BULLET_WITH_TAB$Может повысить опыт вашего $trait_huxian_cultivation$\n$BULLET_WITH_TAB$Может получить очки [skill|E]\n$BULLET_WITH_TAB$Может получить [lifestyle_experience|E]\n$BULLET_WITH_TAB$Может получить [lifestyle_traits|E]\n"
  activity_ks_cultivation_guest_desc: ""

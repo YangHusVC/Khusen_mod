@@ -37,6 +37,17 @@ ks_karma_on_set_relation_rival = {
 on_birth_child = { on_actions = { ks_huxian_birth } }
 ks_huxian_birth = {
     effect = {
+        # The founder's rank is unique; only the lower rank passes to children.
+        if = {
+            limit = {
+                OR = {
+                    scope:mother ?= { ks_has_nine_tail_lineage = yes }
+                    scope:real_father ?= { ks_has_nine_tail_lineage = yes }
+                }
+            }
+            if = { limit = { has_trait = ks_greatest_huxian } remove_trait = ks_greatest_huxian }
+            if = { limit = { NOT = { has_trait = ks_nine_tailed } } add_trait = ks_nine_tailed }
+        }
         if = {
             limit = {
                 NOT = { ks_is_huxian = yes }

@@ -14,7 +14,7 @@ ks_tamamo_yearly = {
                 has_ep3_dlc_trigger = yes
                 current_year >= 1129
                 current_year <= 1156
-                NOT = { has_global_variable = ks_tamamo_spawned }
+                ks_nine_tails_slot_available = yes
                 global_var:ks_world_e_japan ?= { holder ?= { is_adult = yes exists = location } }
             }
             random = {

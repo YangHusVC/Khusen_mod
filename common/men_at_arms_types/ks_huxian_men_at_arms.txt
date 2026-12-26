@@ -21,11 +21,6 @@
         siege_weapon = 1
         nomadic_horde = 1
         peasant_militia = 1
-        dmqbz_yeren = 1
-        dmqbz_guoren = 1
-        dmqbz_yishou = 1
-        dmqbz_zhanchebing = 1
-        dmqbz_accolade_zhanche = 1
     }
     buy_cost = { piety = 150 }
     low_maintenance_cost = { piety = 0.35 }

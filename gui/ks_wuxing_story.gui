@@ -20,18 +20,25 @@
                 size = { 100% 100% }
                 visible = "[Not( Or( GetScriptedGui('ks_wuxing_show_metal_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ), GetScriptedGui('ks_wuxing_show_metal_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ) ) )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_unlearned_metal.dds"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_wuxing_unlearned_tt')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_metal_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_seed_metal.dds"
-                tooltip = "[Localize('ks_seed_metal')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_seed_metal_desc')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_metal_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_fruit_metal.dds"
-                tooltip = "[Localize('ks_fruit_metal')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_fruit_metal_desc')]"
             }
         }
 
@@ -43,18 +50,25 @@
                 size = { 100% 100% }
                 visible = "[Not( Or( GetScriptedGui('ks_wuxing_show_wood_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ), GetScriptedGui('ks_wuxing_show_wood_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ) ) )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_unlearned_wood.dds"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_wuxing_unlearned_tt')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_wood_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_seed_wood.dds"
-                tooltip = "[Localize('ks_seed_wood')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_seed_wood_desc')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_wood_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_fruit_wood.dds"
-                tooltip = "[Localize('ks_fruit_wood')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_fruit_wood_desc')]"
             }
         }
 
@@ -66,18 +80,25 @@
                 size = { 100% 100% }
                 visible = "[Not( Or( GetScriptedGui('ks_wuxing_show_water_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ), GetScriptedGui('ks_wuxing_show_water_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ) ) )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_unlearned_water.dds"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_wuxing_unlearned_tt')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_water_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_seed_water.dds"
-                tooltip = "[Localize('ks_seed_water')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_seed_water_desc')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_water_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_fruit_water.dds"
-                tooltip = "[Localize('ks_fruit_water')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_fruit_water_desc')]"
             }
         }
 
@@ -89,18 +110,25 @@
                 size = { 100% 100% }
                 visible = "[Not( Or( GetScriptedGui('ks_wuxing_show_fire_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ), GetScriptedGui('ks_wuxing_show_fire_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ) ) )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_unlearned_fire.dds"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_wuxing_unlearned_tt')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_fire_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_seed_fire.dds"
-                tooltip = "[Localize('ks_seed_fire')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_seed_fire_desc')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_fire_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_fruit_fire.dds"
-                tooltip = "[Localize('ks_fruit_fire')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_fruit_fire_desc')]"
             }
         }
 
@@ -112,18 +140,25 @@
                 size = { 100% 100% }
                 visible = "[Not( Or( GetScriptedGui('ks_wuxing_show_earth_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ), GetScriptedGui('ks_wuxing_show_earth_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End ) ) )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_unlearned_earth.dds"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_wuxing_unlearned_tt')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_earth_seed').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_seed_earth.dds"
-                tooltip = "[Localize('ks_seed_earth')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_seed_earth_desc')]"
             }
             icon = {
                 size = { 100% 100% }
                 visible = "[GetScriptedGui('ks_wuxing_show_earth_fruit').IsShown( GuiScope.SetRoot( Story.GetOwner.MakeScope ).End )]"
                 texture = "gfx/interface/illustrations/story_cycles/ks_fruit_earth.dds"
-                tooltip = "[Localize('ks_fruit_earth')]"
+                filter_mouse = all
+                using = tooltip_se
+                tooltip = "[Localize('ks_fruit_earth_desc')]"
             }
         }
     }
